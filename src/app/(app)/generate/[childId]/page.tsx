@@ -4,6 +4,8 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { loadUserGate } from "@/lib/user-gate";
 import { V2 } from "@/components/v2/tokens";
+import { EBtn, Kicker } from "@/components/v2";
+import { resendVerifyEmailAction } from "../../dashboard/actions";
 import { AppShell, buildAppNav } from "@/components/v2/app/AppShell";
 import {
   GenerateWizardV2,
@@ -26,6 +28,8 @@ export default async function GeneratePage({ params, searchParams }: Props) {
   if (!gate?.isApproved) redirect("/dashboard");
 
   const credits = gate.isAdmin ? null : gate.storyCredits;
+  const needsEmailVerification =
+    !gate.isAdmin && gate.storyCredits === 0 && gate.pendingStarterCredits > 0;
 
   const { childId } = await params;
 
@@ -101,6 +105,12 @@ export default async function GeneratePage({ params, searchParams }: Props) {
           </Link>
         </div>
 
+        {/* Gratis tegoed staat nog klaar tot het e-mailadres is bevestigd.
+            Zeg dat vóór de wizard, niet pas na vier stappen bij het
+            genereren (de API weigert dan met email_not_verified). */}
+        {needsEmailVerification ? (
+          <VerifyFirst childName={child.name} credits={gate.pendingStarterCredits} />
+        ) : (
         <GenerateWizardV2
           sequel={sequel}
           child={{
@@ -140,7 +150,67 @@ export default async function GeneratePage({ params, searchParams }: Props) {
               child.loraStatus === "ready" ? child.loraTriggerWord : null,
           }}
         />
+        )}
       </div>
     </AppShell>
+  );
+}
+
+function VerifyFirst({
+  childName,
+  credits,
+}: {
+  childName: string;
+  credits: number;
+}) {
+  return (
+    <div
+      style={{
+        marginTop: 32,
+        padding: "32px 32px 36px",
+        background: V2.paperDeep,
+        borderLeft: `3px solid ${V2.goldDeep}`,
+      }}
+    >
+      <Kicker color={V2.goldDeep}>Nog één stap</Kicker>
+      <h1
+        style={{
+          fontFamily: V2.display,
+          fontWeight: 300,
+          fontSize: 34,
+          letterSpacing: -0.8,
+          lineHeight: 1.1,
+          margin: "14px 0 0",
+          color: V2.ink,
+        }}
+      >
+        Bevestig je e-mailadres,{" "}
+        <span style={{ fontStyle: "italic" }}>
+          dan maken we het verhaal voor {childName}.
+        </span>
+      </h1>
+      <p
+        style={{
+          fontFamily: V2.body,
+          fontSize: 16,
+          lineHeight: 1.6,
+          color: V2.inkSoft,
+          margin: "14px 0 24px",
+          maxWidth: "58ch",
+        }}
+      >
+        We hebben je een mail gestuurd met een bevestigingslink. Klik erop
+        terwijl je hier bent ingelogd en{" "}
+        {credits === 1
+          ? "je gratis verhaal staat klaar"
+          : `je ${credits} gratis verhalen staan klaar`}
+        . Geen mail gezien? Kijk ook even in je spam.
+      </p>
+      <form action={resendVerifyEmailAction}>
+        <EBtn kind="primary" size="md" type="submit">
+          Mail opnieuw sturen
+        </EBtn>
+      </form>
+    </div>
   );
 }

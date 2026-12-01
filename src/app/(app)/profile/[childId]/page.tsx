@@ -6,7 +6,7 @@ import { calculateAge } from "@/lib/utils/age";
 import { loadUserGate } from "@/lib/user-gate";
 import { hasPaidOrder } from "@/lib/payments/paid-access";
 import { V2 } from "@/components/v2/tokens";
-import { Kicker } from "@/components/v2";
+import { Kicker, EBtn, IconV2 } from "@/components/v2";
 import { Avatar } from "@/components/v2/Avatar";
 import { AppShell, buildAppNav } from "@/components/v2/app/AppShell";
 import { LoraTrainer } from "@/components/v2/lora/LoraTrainer";
@@ -201,16 +201,20 @@ export default async function ProfilePage({ params, searchParams }: Props) {
                 Profiel aangemaakt ✓
               </div>
               <div style={{ fontFamily: V2.display, fontWeight: 300, fontSize: 22, letterSpacing: -0.4, marginBottom: 8 }}>
-                Stel nu het portret in van{" "}
+                Maak meteen het eerste verhaal voor{" "}
                 <span style={{ fontStyle: "italic" }}>{child.name}</span>.
               </div>
               <div style={{ fontSize: 14, color: V2.inkSoft, maxWidth: "60ch" }}>
-                Wanneer je een paar foto&apos;s uploadt of een gegenereerd
-                portret goedkeurt, lijkt {child.name} op elke pagina van
-                elk verhaal hetzelfde. Zonder deze stap verschilt het
-                personage soms per illustratie. Je kunt &apos;m overslaan en
-                later weer terugkomen, maar &apos;t kost minder dan 5 minuten
-                en het verschil is groot.
+                Je kunt direct beginnen. Wil je dat {child.name} op elke
+                pagina precies hetzelfde lijkt? Stel dan hieronder ook een
+                portret in. Dat kan nu of later, en het eerste verhaal
+                wordt er niet minder om.
+              </div>
+              <div style={{ marginTop: 16 }}>
+                <EBtn kind="primary" size="md" href={`/generate/${child.id}`}>
+                  Eerste verhaal maken{" "}
+                  <IconV2 name="arrow" size={16} color={V2.paper} />
+                </EBtn>
               </div>
             </div>
           )}
