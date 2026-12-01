@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import type { Prisma } from "@prisma/client";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { parseJsonBody, updateStorySchema } from "@/lib/validation";
 import { deleteStoryStorage } from "@/lib/storage/user-cleanup";
+import { PUBLIC_CONTENT_TAG } from "@/lib/public-cache";
 
 interface Props {
   params: Promise<{ storyId: string }>;
@@ -78,6 +80,12 @@ export async function DELETE(_request: NextRequest, { params }: Props) {
   }
 
   await prisma.story.delete({ where: { id: storyId } });
+
+  // Was dit een homepage-voorbeeld? Dan de publieke cache meteen laten
+  // verlopen, zodat het verhaal niet meer op de homepage staat.
+  if (story.landingPreviewSlot) {
+    revalidateTag(PUBLIC_CONTENT_TAG, { expire: 0 });
+  }
 
   return NextResponse.json({ success: true });
 }

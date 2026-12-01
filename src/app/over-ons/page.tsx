@@ -6,10 +6,8 @@ import {
 import { EBtn } from "@/components/v2";
 import { V2 } from "@/components/v2/tokens";
 import { headers } from "next/headers";
-import {
-  firstStoriesFreeLabel,
-  loadStarterCredits,
-} from "@/lib/starter-credits";
+import { firstStoriesFreeLabel } from "@/lib/starter-credits";
+import { loadStarterCreditsCached } from "@/lib/public-cache";
 
 export const metadata = {
   title: "Over ons",
@@ -20,7 +18,7 @@ export const metadata = {
 
 export default async function OverOnsPage() {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
-  const starterCredits = await loadStarterCredits();
+  const starterCredits = await loadStarterCreditsCached();
   return (
     <ContentPage
       eyebrow="Over ons"

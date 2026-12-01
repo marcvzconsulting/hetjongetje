@@ -25,14 +25,27 @@ export function isValidStarterCredits(value: unknown): value is number {
   );
 }
 
+/**
+ * Leest de waarde vers uit de DB en gooit bij een DB-fout. Basis voor de
+ * gecachete variant in `@/lib/public-cache` (publieke pagina's), die een
+ * fout niet mag cachen.
+ */
+export async function loadStarterCreditsOrThrow(): Promise<number> {
+  const row = await prisma.appSetting.findUnique({
+    where: { key: STARTER_CREDITS_KEY },
+    select: { value: true },
+  });
+  const value = row?.value;
+  return isValidStarterCredits(value) ? value : DEFAULT_STARTER_CREDITS;
+}
+
+/**
+ * Vers uit de DB, fail-open. Voor de registratie en admin. Publieke
+ * pagina's gebruiken `loadStarterCreditsCached` uit `@/lib/public-cache`.
+ */
 export async function loadStarterCredits(): Promise<number> {
   try {
-    const row = await prisma.appSetting.findUnique({
-      where: { key: STARTER_CREDITS_KEY },
-      select: { value: true },
-    });
-    const value = row?.value;
-    return isValidStarterCredits(value) ? value : DEFAULT_STARTER_CREDITS;
+    return await loadStarterCreditsOrThrow();
   } catch (err) {
     console.error("[starter-credits] laden mislukt, default gebruikt", err);
     return DEFAULT_STARTER_CREDITS;

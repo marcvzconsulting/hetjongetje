@@ -1,6 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { PUBLIC_CONTENT_TAG } from "@/lib/public-cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/db";
@@ -31,6 +32,7 @@ export async function createFaqAction(formData: FormData) {
     },
   });
   revalidatePath("/admin/faq");
+  updateTag(PUBLIC_CONTENT_TAG);
   revalidatePath("/veelgestelde-vragen");
   // Melding bij het nieuwe item zelf; het anker scrollt ernaartoe.
   redirect(`/admin/faq?saved=created&id=${entry.id}#faq-${entry.id}`);
@@ -57,6 +59,7 @@ export async function updateFaqAction(formData: FormData) {
     },
   });
   revalidatePath("/admin/faq");
+  updateTag(PUBLIC_CONTENT_TAG);
   revalidatePath("/veelgestelde-vragen");
   redirect(`/admin/faq?saved=updated&id=${id}#faq-${id}`);
 }
@@ -67,6 +70,7 @@ export async function deleteFaqAction(formData: FormData) {
   if (!id) redirect("/admin/faq?error=invalid");
   await prisma.faqEntry.delete({ where: { id } });
   revalidatePath("/admin/faq");
+  updateTag(PUBLIC_CONTENT_TAG);
   revalidatePath("/veelgestelde-vragen");
   redirect("/admin/faq?saved=deleted");
 }
