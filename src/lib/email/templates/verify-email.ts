@@ -18,9 +18,9 @@ export function buildVerifyEmailMail(opts: VerifyEmailMail): {
   const subject = "Bevestig je e-mailadres voor Ons Verhaaltje";
   const reward =
     opts.credits > 1
-      ? `Daarna staan je ${opts.credits} gratis verhalen klaar.`
+      ? `Daarna staan er nog ${opts.credits} gratis verhalen voor je klaar.`
       : opts.credits === 1
-        ? "Daarna staat je gratis verhaal klaar."
+        ? "Daarna staat er nog een gratis verhaal voor je klaar."
         : "Daarna is je account compleet.";
 
   const html = wrapEditorialEmail({
