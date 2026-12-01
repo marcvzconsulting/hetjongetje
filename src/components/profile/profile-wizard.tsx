@@ -32,7 +32,7 @@ export interface ProfileData {
   mainCharacterDescription: string;
 }
 
-const INITIAL_DATA: ProfileData = {
+export const INITIAL_DATA: ProfileData = {
   name: "",
   dateOfBirth: "",
   gender: "",
