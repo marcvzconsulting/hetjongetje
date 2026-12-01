@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { revalidatePath, updateTag } from "next/cache";
 import { ADMIN_DASHBOARD_TAG } from "@/lib/admin/dashboard-stats";
+import { PUBLIC_CONTENT_TAG } from "@/lib/public-cache";
 import bcrypt from "bcryptjs";
 import { requireAdmin } from "@/lib/admin";
 import { auth } from "@/lib/auth";
@@ -435,6 +436,8 @@ async function setLandingPreviewSlotAction(formData: FormData) {
 
   revalidatePath(`/admin/users/${userId}`);
   revalidatePath("/");
+  // Homepage-voorbeelden en de plaatjesroute lezen uit de publieke cache.
+  updateTag(PUBLIC_CONTENT_TAG);
   redirect(`/admin/users/${userId}?saved=preview#kindprofielen`);
 }
 

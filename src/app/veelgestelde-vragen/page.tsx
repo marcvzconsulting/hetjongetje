@@ -1,12 +1,12 @@
 import { ContentPage, Lead } from "@/components/v2/landing/ContentPage";
 import { EBtn } from "@/components/v2";
 import { V2 } from "@/components/v2/tokens";
-import { loadPublishedFaq } from "@/lib/faq";
 import { headers } from "next/headers";
+import { firstStoriesFreeLabel } from "@/lib/starter-credits";
 import {
-  firstStoriesFreeLabel,
-  loadStarterCredits,
-} from "@/lib/starter-credits";
+  loadPublishedFaqCached,
+  loadStarterCreditsCached,
+} from "@/lib/public-cache";
 
 export const metadata = {
   title: "Veelgestelde vragen",
@@ -15,14 +15,14 @@ export const metadata = {
   alternates: { canonical: "/veelgestelde-vragen" },
 };
 
-// Bevat DB-data, dus dynamisch renderen.
+// Rendert per verzoek (CSP-nonce); de DB-data komt uit de cache.
 export const dynamic = "force-dynamic";
 
 export default async function VeelgesteldeVragenPage() {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   const [entries, starterCredits] = await Promise.all([
-    loadPublishedFaq(),
-    loadStarterCredits(),
+    loadPublishedFaqCached(),
+    loadStarterCreditsCached(),
   ]);
 
   return (

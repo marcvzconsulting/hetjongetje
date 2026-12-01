@@ -9,8 +9,8 @@ import { StickyMobileCta } from "@/components/v2/landing/StickyMobileCta";
 import {
   firstStoriesFreeLabel,
   freeStoriesLabel,
-  loadStarterCredits,
 } from "@/lib/starter-credits";
+import { loadStarterCreditsCached } from "@/lib/public-cache";
 
 const TITLE = "Sinterklaasverhaal met je kind in de hoofdrol";
 const BASE_DESCRIPTION =
@@ -23,7 +23,7 @@ function ctaLabel(n: number): string {
 }
 
 export async function generateMetadata() {
-  const starterCredits = await loadStarterCredits();
+  const starterCredits = await loadStarterCreditsCached();
   const DESCRIPTION =
     starterCredits > 0
       ? `${BASE_DESCRIPTION} ${firstStoriesFreeLabel(starterCredits, { capital: true })}.`
@@ -91,7 +91,7 @@ const MOMENTS = [
 ];
 
 export default async function SinterklaasPage() {
-  const starterCredits = await loadStarterCredits();
+  const starterCredits = await loadStarterCreditsCached();
   return (
     <div
       className="v2-root"

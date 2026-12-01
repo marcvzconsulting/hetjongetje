@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { prisma } from "@/lib/db";
+import { loadActiveCreditPacks } from "@/lib/public-cache";
 import { V2 } from "@/components/v2/tokens";
 import { Kicker, EBtn } from "@/components/v2";
 import { LandingNav } from "@/components/v2/landing/LandingNav";
@@ -39,18 +39,10 @@ function bundleDiscountPercent(
  * voordat een bestelling start.
  */
 export default async function LosseVerhalenPage() {
-  // Defensief: bij DB-uitval (bv. Neon-quota tijdens build) tonen we de
-  // "geen pakketten beschikbaar"-state in plaats van de hele page te
-  // laten falen. Matcht het patroon van landing-pricing/landing-previews.
-  let packs: Awaited<ReturnType<typeof prisma.creditPack.findMany>> = [];
-  try {
-    packs = await prisma.creditPack.findMany({
-      where: { active: true },
-      orderBy: [{ sortOrder: "asc" }, { creditAmount: "asc" }],
-    });
-  } catch (err) {
-    console.error("[losse-verhalen] DB read failed, using fallback", err);
-  }
+  // Gecachet (lib/public-cache.ts): niet elk bezoek wekt de database.
+  // Bij DB-uitval een lege lijst, dan toont de pagina de "geen pakketten
+  // beschikbaar"-state in plaats van te falen.
+  const packs = await loadActiveCreditPacks();
 
   const singlePack =
     packs.find((p) => p.creditAmount === 1) ??

@@ -1,6 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { PUBLIC_CONTENT_TAG } from "@/lib/public-cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/db";
@@ -101,6 +102,7 @@ export async function createCreditPackAction(formData: FormData) {
   }
 
   revalidatePath("/admin/pricing");
+  updateTag(PUBLIC_CONTENT_TAG);
   // Landing toont DB-prijzen via cache; flush zodat aangepaste prijzen
   // bij de eerstvolgende bezoeker zichtbaar zijn. Subscribe-/credits-
   // pagina's lezen dezelfde catalogs.
@@ -165,6 +167,7 @@ export async function updateCreditPackAction(formData: FormData) {
     },
   });
   revalidatePath("/admin/pricing");
+  updateTag(PUBLIC_CONTENT_TAG);
   // Landing toont DB-prijzen via cache; flush zodat aangepaste prijzen
   // bij de eerstvolgende bezoeker zichtbaar zijn. Subscribe-/credits-
   // pagina's lezen dezelfde catalogs.
@@ -191,6 +194,7 @@ export async function deleteCreditPackAction(formData: FormData) {
     metadata: { code: pack.code, name: pack.name },
   });
   revalidatePath("/admin/pricing");
+  updateTag(PUBLIC_CONTENT_TAG);
   // Landing toont DB-prijzen via cache; flush zodat aangepaste prijzen
   // bij de eerstvolgende bezoeker zichtbaar zijn. Subscribe-/credits-
   // pagina's lezen dezelfde catalogs.
@@ -260,6 +264,7 @@ export async function createSubscriptionPlanAction(formData: FormData) {
   }
 
   revalidatePath("/admin/pricing");
+  updateTag(PUBLIC_CONTENT_TAG);
   // Landing toont DB-prijzen via cache; flush zodat aangepaste prijzen
   // bij de eerstvolgende bezoeker zichtbaar zijn. Subscribe-/credits-
   // pagina's lezen dezelfde catalogs.
@@ -328,6 +333,7 @@ export async function updateSubscriptionPlanAction(formData: FormData) {
     },
   });
   revalidatePath("/admin/pricing");
+  updateTag(PUBLIC_CONTENT_TAG);
   // Landing toont DB-prijzen via cache; flush zodat aangepaste prijzen
   // bij de eerstvolgende bezoeker zichtbaar zijn. Subscribe-/credits-
   // pagina's lezen dezelfde catalogs.
@@ -354,6 +360,7 @@ export async function deleteSubscriptionPlanAction(formData: FormData) {
     metadata: { code: plan.code, name: plan.name },
   });
   revalidatePath("/admin/pricing");
+  updateTag(PUBLIC_CONTENT_TAG);
   // Landing toont DB-prijzen via cache; flush zodat aangepaste prijzen
   // bij de eerstvolgende bezoeker zichtbaar zijn. Subscribe-/credits-
   // pagina's lezen dezelfde catalogs.
@@ -383,6 +390,7 @@ export async function updateStarterCreditsAction(formData: FormData) {
   });
 
   revalidatePath("/admin/pricing");
+  updateTag(PUBLIC_CONTENT_TAG);
   // Publieke pagina's noemen het aantal gratis verhalen in hun copy.
   revalidatePath("/");
   revalidatePath("/over-ons");

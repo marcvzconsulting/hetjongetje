@@ -7,10 +7,14 @@ import { StoryPreviewV2 } from "@/components/v2/landing/StoryPreviewV2";
 import { LandingFooter } from "@/components/v2/landing/LandingFooter";
 import { RotatingName } from "@/components/v2/landing/RotatingName";
 import { StickyMobileCta } from "@/components/v2/landing/StickyMobileCta";
-import { fetchLandingPreviews } from "@/lib/story/landing-previews";
-import { prisma } from "@/lib/db";
+import {
+  loadActiveCreditPacks,
+  loadActiveSubscriptionPlans,
+  loadLandingPreviews,
+  loadStarterCreditsCached,
+} from "@/lib/public-cache";
 import { headers } from "next/headers";
-import { freeStoriesLabel, loadStarterCredits } from "@/lib/starter-credits";
+import { freeStoriesLabel } from "@/lib/starter-credits";
 
 // Vaste voorbeeldnaam voor copy die over de pagina heen gebruikt wordt.
 const SAMPLE_NAME = "Noor";
@@ -24,7 +28,7 @@ export const metadata = {
 export default async function Home() {
   // Aantal gratis verhalen is instelbaar via /admin/pricing; alle copy op
   // deze pagina volgt die ene waarde.
-  const starterCredits = await loadStarterCredits();
+  const starterCredits = await loadStarterCreditsCached();
 
   return (
     <div
@@ -395,7 +399,7 @@ function Hero({ starterCredits }: { starterCredits: number }) {
 // ── Voorbeeld-spread ────────────────────────────────────────────────
 
 async function StoryPreviewSection() {
-  const previews = await fetchLandingPreviews();
+  const previews = await loadLandingPreviews();
   return (
     <section
       id="voorbeeld"
@@ -834,32 +838,18 @@ function eurosFromCents(cents: number): string {
 }
 
 async function Pricing({ starterCredits }: { starterCredits: number }) {
-  // Pull subscription plans + a representative credit pack from the DB so
-  // /admin/pricing can tune the landing without a code deploy. Falls back
-  // to hardcoded copy if the DB isn't reachable yet (during a fresh
-  // deploy or migration).
-  let subscriptionRows: Awaited<ReturnType<typeof prisma.subscriptionPlan.findMany>> = [];
-  let creditPackRows: Awaited<ReturnType<typeof prisma.creditPack.findMany>> = [];
-  try {
-    const [subs, packs] = await Promise.all([
-      prisma.subscriptionPlan.findMany({
-        where: { active: true },
-        orderBy: [{ sortOrder: "asc" }],
-      }),
-      // Alle actieve credit-packs voor de hoofd-cards. Beperkt tot 4
-      // voor de visuele balans — drukken we packs er meer in dan
-      // wordt de pricing-grid te druk en daalt conversie.
-      prisma.creditPack.findMany({
-        where: { active: true },
-        orderBy: [{ sortOrder: "asc" }, { creditAmount: "asc" }],
-        take: 4,
-      }),
-    ]);
-    subscriptionRows = subs;
-    creditPackRows = packs;
-  } catch (err) {
-    console.error("[landing-pricing] DB read failed, using fallback", err);
-  }
+  // Pull subscription plans + credit packs from the DB so /admin/pricing
+  // can tune the landing without a code deploy. Cached (see
+  // lib/public-cache.ts) zodat niet elk bezoek de database wekt; admin-
+  // wijzigingen verversen de cache direct. Bij een DB-fout komen er lege
+  // lijsten terug en valt de copy terug op de hardcoded teksten.
+  const [subscriptionRows, allPacks] = await Promise.all([
+    loadActiveSubscriptionPlans(),
+    loadActiveCreditPacks(),
+  ]);
+  // Max 4 packs voor de visuele balans: meer maakt de pricing-grid te druk
+  // en dat kost conversie.
+  const creditPackRows = allPacks.slice(0, 4);
 
   type PricingCard = {
     t: string;
