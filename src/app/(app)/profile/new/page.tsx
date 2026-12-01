@@ -5,7 +5,7 @@ import { loadUserGate } from "@/lib/user-gate";
 import { V2 } from "@/components/v2/tokens";
 import { Kicker } from "@/components/v2";
 import { AppShell, buildAppNav } from "@/components/v2/app/AppShell";
-import { ProfileWizard } from "@/components/profile/profile-wizard";
+import { QuickProfileForm } from "@/components/v2/profile/QuickProfileForm";
 
 export default async function NewProfilePage() {
   const session = await auth();
@@ -69,9 +69,8 @@ export default async function NewProfilePage() {
               lineHeight: 1.55,
             }}
           >
-            Naam, leeftijd, knuffel, de mensen om je kind heen. Dit doe
-            je maar één keer, daarna weten wij genoeg om elke avond een
-            nieuw verhaal te maken.
+            Meer hebben we niet nodig voor het eerste verhaal. Alles
+            daarna kun je later in het profiel aanvullen.
           </p>
         </div>
 
@@ -82,7 +81,7 @@ export default async function NewProfilePage() {
             padding: 32,
           }}
         >
-          <ProfileWizard />
+          <QuickProfileForm />
         </div>
       </div>
     </AppShell>
