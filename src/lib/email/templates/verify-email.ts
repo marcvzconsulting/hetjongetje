@@ -6,6 +6,8 @@ type VerifyEmailMail = {
   verifyUrl: string;
   /** Aantal gratis verhalen dat klaarstaat; 0 = niet noemen. */
   credits: number;
+  /** Herinnering ~24 uur na aanmelding: ander onderwerp en kop. */
+  reminder?: boolean;
 };
 
 export function buildVerifyEmailMail(opts: VerifyEmailMail): {
@@ -15,7 +17,12 @@ export function buildVerifyEmailMail(opts: VerifyEmailMail): {
 } {
   const greetingPlain = opts.name ? `Hallo ${opts.name},` : "Hallo,";
   const greeting = opts.name ? `Hallo ${escapeHtml(opts.name)},` : "Hallo,";
-  const subject = "Bevestig je e-mailadres voor Ons Verhaaltje";
+  const subject = opts.reminder
+    ? "Je gratis verhalen staan nog voor je klaar"
+    : "Bevestig je e-mailadres voor Ons Verhaaltje";
+  const heading = opts.reminder
+    ? "Nog één klik"
+    : "Bevestig je e-mailadres";
   const reward =
     opts.credits > 1
       ? `Daarna staan er nog ${opts.credits} gratis verhalen voor je klaar.`
@@ -26,11 +33,13 @@ export function buildVerifyEmailMail(opts: VerifyEmailMail): {
   const html = wrapEditorialEmail({
     preheader: `Eén klik om je adres te bevestigen. ${reward}`,
     title: subject,
-    heading: "Bevestig je e-mailadres",
+    heading,
     body:
       bodyParagraph(greeting) +
       bodyParagraph(
-        `Klik op de knop hieronder om te bevestigen dat dit adres van jou is. ${reward}`,
+        opts.reminder
+          ? `Je hebt je kort geleden aangemeld bij Ons Verhaaltje, maar je e-mailadres is nog niet bevestigd. Klik op de knop hieronder, dan is het geregeld. ${reward}`
+          : `Klik op de knop hieronder om te bevestigen dat dit adres van jou is. ${reward}`,
       ) +
       bodyParagraph(
         "Open de link in de browser waarin je bent ingelogd. De link werkt zeven dagen. Heb jij geen account aangemaakt? Dan kun je deze mail negeren.",
@@ -42,7 +51,9 @@ export function buildVerifyEmailMail(opts: VerifyEmailMail): {
   const text = [
     greetingPlain,
     "",
-    `Bevestig dat dit e-mailadres van jou is. ${reward}`,
+    opts.reminder
+      ? `Je e-mailadres is nog niet bevestigd. Eén klik en het is geregeld. ${reward}`
+      : `Bevestig dat dit e-mailadres van jou is. ${reward}`,
     "",
     opts.verifyUrl,
     "",
