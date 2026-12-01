@@ -246,6 +246,7 @@ export default async function DashboardPage({
         <VerifyEmailBanner
           credits={gate.pendingStarterCredits}
           state={verifyState}
+          canStartNow={gate.storyCredits > 0}
         />
       ) : (
         typeof creditsToShow === "number" &&
@@ -333,9 +334,12 @@ export default async function DashboardPage({
 function VerifyEmailBanner({
   credits,
   state,
+  canStartNow,
 }: {
   credits: number;
   state?: string;
+  /** Er is al tegoed om meteen een verhaal te maken. */
+  canStartNow: boolean;
 }) {
   const note =
     state === "verstuurd"
@@ -390,8 +394,8 @@ function VerifyEmailBanner({
             Bevestig je e-mailadres.{" "}
             <span style={{ fontStyle: "italic" }}>
               {credits === 1
-                ? "Daarna staat je gratis verhaal klaar."
-                : `Daarna staan je ${credits} gratis verhalen klaar.`}
+                ? "Daarna staat er nog een gratis verhaal voor je klaar."
+                : `Daarna staan er nog ${credits} gratis verhalen voor je klaar.`}
             </span>
           </div>
           <div
@@ -402,7 +406,10 @@ function VerifyEmailBanner({
               color: V2.ink,
             }}
           >
-            {note ?? "We hebben je een mail gestuurd met een bevestigingslink."}
+            {note ??
+              (canStartNow
+                ? "Je eerste verhaal kun je nu al maken. We hebben je een mail gestuurd met een bevestigingslink."
+                : "We hebben je een mail gestuurd met een bevestigingslink.")}
           </div>
         </div>
         <form action={resendVerifyEmailAction}>

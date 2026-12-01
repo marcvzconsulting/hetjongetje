@@ -202,8 +202,8 @@ function VerifyFirst({
         We hebben je een mail gestuurd met een bevestigingslink. Klik erop
         terwijl je hier bent ingelogd en{" "}
         {credits === 1
-          ? "je gratis verhaal staat klaar"
-          : `je ${credits} gratis verhalen staan klaar`}
+          ? "er staat nog een gratis verhaal voor je klaar"
+          : `er staan nog ${credits} gratis verhalen voor je klaar`}
         . Geen mail gezien? Kijk ook even in je spam.
       </p>
       <form action={resendVerifyEmailAction}>

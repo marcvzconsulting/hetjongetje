@@ -164,7 +164,7 @@ export async function POST(request: NextRequest) {
           return NextResponse.json(
             {
               error:
-                "Bevestig eerst je e-mailadres via de link in je mail. Daarna staan je gratis verhalen klaar.",
+                "Bevestig eerst je e-mailadres via de link in je mail. Daarna staan je overige gratis verhalen klaar.",
               code: "email_not_verified",
             },
             { status: 402 }

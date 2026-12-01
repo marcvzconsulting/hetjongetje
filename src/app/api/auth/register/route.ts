@@ -117,6 +117,7 @@ export async function POST(request: NextRequest) {
     const inviterId = await resolveReferralCode(refCookie);
     const refBonus = inviterId ? REFERRAL_BONUS_CREDITS : 0;
     const starterCredits = await loadStarterCredits();
+    const immediateCredits = Math.min(1, starterCredits);
 
     const user = await prisma.user.create({
       // Starter credits (instelbaar via /admin/pricing) — direct approved,
@@ -126,11 +127,12 @@ export async function POST(request: NextRequest) {
         name: nameStr,
         email: normalizedEmail,
         passwordHash,
-        // Het gratis tegoed staat klaar tot het e-mailadres is bevestigd
-        // (zie lib/auth/email-verification.ts). Zonder die stap leverde
-        // elk wegwerpadres direct gratis AI-kosten op.
-        storyCredits: 0,
-        pendingStarterCredits: starterCredits + refBonus,
+        // Het eerste gratis verhaal is direct te gebruiken, zodat een ouder
+        // meteen ziet wat het oplevert. De rest van het tegoed staat klaar
+        // tot het e-mailadres is bevestigd (zie lib/auth/email-verification.ts),
+        // zodat een wegwerpadres hooguit één verhaal aan AI-kosten oplevert.
+        storyCredits: immediateCredits,
+        pendingStarterCredits: starterCredits + refBonus - immediateCredits,
         status: "approved",
         referredByUserId: inviterId,
         ...signupSourceFields(request.cookies.get(SIGNUP_SOURCE_COOKIE)?.value),
