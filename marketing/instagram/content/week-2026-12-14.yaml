@@ -1,0 +1,257 @@
+# Week 2 (14–20 december 2026): op weg naar kerst.
+# Schema en pijlers: output/strategie.md, hoofdstuk 4.
+#
+#   npm run build -- content/week-2026-12-14.yaml
+
+standaard:
+  tijd: "20:30"
+  link: onsverhaaltje.nl/ig
+  cta: Begin met vijf gratis verhalen. De link staat in de bio.
+  hashtags: [voorlezen, bedtijdverhaal, slapengaan, peuter, kleuter]
+
+# Nieuw personage voor het kerstverhaal. Het referentieportret (sem-portret)
+# staat bovenaan onder illustraties:, zodat het er is voordat de scènes met
+# Sem gemaakt worden.
+personages:
+  sem:
+    beschrijving: Sem, a 3-year-old boy with light tan skin, round rosy cheeks, short straight dark brown hair with a little cowlick, big brown eyes and small round red glasses, wearing a dark green knitted sweater with a small yellow star on the chest and blue corduroy trousers
+    referentie: sem-portret.jpg
+    seed: 63308
+
+illustraties:
+  # Referentieportret: zelfde model als het portret in de app (FLUX.2 Pro).
+  sem-portret:
+    model: fal-ai/flux-2-pro
+    formaat: portrait_4_3
+    seed: 63308
+    scene: Character reference portrait of Sem, a 3-year-old boy with light tan skin, round rosy cheeks, short straight dark brown hair with a little cowlick, big brown eyes and small round red glasses, wearing a dark green knitted sweater with a small yellow star on the chest, blue corduroy trousers and little brown boots. He stands facing the viewer, smiling and waving, full body, on a plain soft cream background
+
+  # ── Sem en de verdwenen ster (Reel 15 dec + carrousel 20 dec) ─
+  sem-kerst-omslag:
+    personage: sem
+    seed: 905517
+    scene: Sem holds a shining golden Christmas star carefully in both hands and looks at it with big happy eyes. Behind him a decorated Christmas tree with red and gold baubles and warm fairy lights; the very top of the tree is still empty, there is no star or topper on the tree. Cosy living room, soft evening glow
+  # Opa: met alleen een beschrijving tekende het model hem de ene keer kaal en
+  # de andere keer met vol grijs haar. Pagina 1 en 4 krijgen daarom een eigen
+  # referentiebeeld van opa (`bijfiguren`): sem-opa.jpg, met de hand uitgesneden
+  # uit sem-kerst-2 (staat in output/illustraties/, niet opnieuw te maken).
+  sem-kerst-1:
+    personage: sem
+    bijfiguren:
+      - referentie: sem-opa.jpg
+        wie: the grandfather
+    scene: Afternoon in a cosy living room. Sem hangs a shiny red bauble on a Christmas tree. His grandfather, a kind man with a full head of thick, wavy silver-grey hair (he is not bald), bushy grey eyebrows, a neat grey moustache, a brown knitted cardigan over a white collared shirt and grey trousers, drapes a string of fairy lights over the branches. An open cardboard box full of baubles and a small glittering bird ornament on the floor. Snow visible through the window. The very top of the tree is still empty, there is no star or topper on the tree
+  sem-kerst-2:
+    personage: sem
+    scene: Sem searches the living room for something. He kneels on the floor and peeks under the sofa with a curious face, one hand reaching underneath, where a single striped sock lies. In the background the decorated Christmas tree with an empty top. His grandfather, a kind man with a full head of thick, wavy silver-grey hair (he is not bald), bushy grey eyebrows, a neat grey moustache, a brown knitted cardigan over a white collared shirt and grey trousers, sits in an armchair, smiling
+  sem-kerst-3:
+    personage: sem
+    scene: His grandfather, a kind man with a full head of thick, wavy silver-grey hair (he is not bald), bushy grey eyebrows, a neat grey moustache, a brown knitted cardigan over a white collared shirt and grey trousers, lifts Sem high up in his arms so that Sem can place a shining golden star on the very top of the decorated Christmas tree. Sem stretches out both arms, beaming. On the floor an open wooden toy box with little toy cars
+  sem-kerst-4:
+    personage: sem
+    kleding: soft blue pyjamas with little white stars and warm socks, no shoes
+    seed: 337120
+    bijfiguren:
+      - referentie: sem-opa.jpg
+        wie: the grandfather
+    scene: Evening, the big light is off. Two people in the picture - his grandfather, a kind man with a full head of thick, wavy silver-grey hair (he is not bald), bushy grey eyebrows, a neat grey moustache, a brown knitted cardigan over a white collared shirt and grey trousers, sits in a big armchair, and Sem sits on his grandfather's lap, cuddled against his chest under a soft blanket. Sem is very sleepy and yawns a big yawn with his eyes closed, while grandfather smiles calmly and holds him. Next to them the decorated Christmas tree glows with warm fairy lights and a golden star on top. Cosy warm glow
+
+  # ── Het jongetje (carrousel 17 dec) ───────────────────────────
+  # Geen personage: de vader en het jongetje zijn verzonnen en van achteren
+  # of klein getekend. Gaat via de tekst-route (FLUX Pro 1.1), net als
+  # verhalen zonder portret in de app.
+  jongetje-vader:
+    model: fal-ai/flux-2-pro
+    seed: 551903
+    scene: Back view. A father sits on the edge of a small boy's bed in a slightly old-fashioned children's bedroom at night, telling a bedtime story and gesturing with one hand. We see the father only from behind - the back of his head, his shoulders and his back, his face is not visible at all. The little boy, about five years old, with tousled brown hair and striped pyjamas, lies under a patchwork quilt facing the father and listens with wide eyes. Warm bedside lamp, a wooden toy train on the floor, moon and stars through the window
+  jongetje-avontuur:
+    scene: Dreamy bedtime-story scene. A small boy with tousled brown hair in striped pyjamas sails a little wooden boat across a calm sea under a starry night sky, towards a small island with a lighthouse. A friendly whale swims alongside. The boy is seen from behind, gentle moonlight on the water
+
+posts:
+  # ── di 15 dec · Reel · pijler 3 ───────────────────────────────
+  - slug: 2026-12-15-reel-kerstverhaal-maken
+    soort: reel
+    datum: 2026-12-15
+    titel: Van één zin naar een kerstverhaal (Reel)
+    pijler: Zo werkt het
+    doel: Profielbezoek en klik. Laat in een paar tikken zien hoe een kerstverhaal ontstaat, met het resultaat eerst.
+    thema: nacht
+    naam: Sem
+    storylink: onsverhaaltje.nl/ig/kerst
+    hashtags: [kerstverhaal, voorlezen, kerst, peuter, kleuter]
+    hook: Eén zin over vandaag. Een kerstverhaal voor vanavond.
+    caption: |
+      Zo werkt Ons Verhaaltje. Je typt wat je kind vandaag meemaakte, je kiest Kerst, en een paar minuten later lees je een verhaal voor waarin je kind de hoofdpersoon is. Met tekeningen erbij.
+
+      Sem (3) is een voorbeeldkind. Het wachten is in de video versneld.
+
+      Zondag staat het hele kerstverhaal van Sem hier, om voor te lezen.
+    geluid: Een rustig instrumentaal kerstnummer zonder zang uit de Instagram-bibliotheek, bijvoorbeeld met belletjes of piano. Kies geen bekend kerstlied met tekst, dan vecht het niet met de tekst in beeld.
+    alt: "Video. Eerst een getekend jongetje met een rode bril dat een gouden kerstster vasthoudt. Daarna een telefoon met de app van Ons Verhaaltje: er wordt ‘Sem heeft vandaag met opa de kerstboom versierd.’ getypt, de aanleiding Kerst gekozen, een wachtscherm met sterren (versneld) en de eerste pagina van het verhaal, met een tekening van Sem en opa bij de kerstboom. Aan het eind het logo en de tekst ‘Begin met vijf gratis verhalen’."
+    toelichting: |
+      - **Hook wijkt af van het schema.** In de strategie stond ‘Dit kerstverhaal bestond drie minuten geleden nog niet.’ De appschermen zijn hier nagebouwd uit de app-code en de verhaaltekst is door Claude geschreven, niet live door de app gemaakt. Met die hook zou de video iets beweren wat hij niet laat zien. Neem je later een echte schermopname op, dan kan de oorspronkelijke hook wel.
+      - ‘Een paar minuten’ in de caption komt van de site (‘klaar in een paar minuten’, `src/app/page.tsx`); ‘één tot twee minuten’ in de video is de tekst van het wachtscherm in de app.
+      - Sem is een nieuw, verzonnen personage (referentieportret `output/illustraties/sem-portret.jpg`).
+    reel:
+      hook: Eén zin over vandaag. *Een kerstverhaal* voor vanavond.
+      hook_seconden: 2.5
+      scenes:
+        - beeld: sem-kerst-omslag
+          tekst: Kijk hoe het werkt.
+          seconden: 3
+          focus: 50% 35%
+        - app: stap1
+          typ: Sem heeft vandaag met opa de kerstboom versierd.
+          tekst: Jij vertelt in één zin wat er vandaag gebeurde.
+          seconden: 5.5
+        - app: aanleiding
+          kies: Kerst
+          tekst: "Je kiest een aanleiding: Kerst."
+          seconden: 3.5
+        - app: wachten
+          tekst: In het echt duurt dit één tot twee minuten.
+          seconden: 3
+        - app: lezen
+          beeld: sem-kerst-1
+          titel: Sem en de verdwenen ster
+          lezen: "Het is bijna Kerstmis. Sem en opa versieren de kerstboom. Sem hangt een rode bal in de boom. Opa hangt de lichtjes erin. Rode ballen, gouden ballen, een glimmend vogeltje. 'Nu nog de ster,' zegt opa. 'Die gaat helemaal bovenin.'"
+          tekst: En dan lees jij voor.
+          seconden: 5
+      eind:
+        kop: Een kerstverhaal met *jouw* kind erin.
+        cta: Begin met vijf gratis verhalen
+        link: Link in bio
+        klein: Verhaal en illustraties gemaakt met AI
+        seconden: 4
+    cover:
+      bovenschrift: Zo werkt het
+      beeld: sem-kerst-omslag
+      titel: Van één zin naar *een kerstverhaal*
+
+  # ── do 17 dec · carrousel · pijler 4 · vastpinnen ─────────────
+  - slug: 2026-12-17-carrousel-het-jongetje
+    soort: carrousel
+    datum: 2026-12-17
+    titel: Het jongetje
+    pijler: Het jongetje (merkverhaal)
+    doel: Volgen en vertrouwen. Waarom Ons Verhaaltje bestaat. Vastpinnen.
+    thema: papier
+    storylink: onsverhaaltje.nl/ig/jongetje
+    hashtags: [voorlezen, bedtijdverhaal, slapengaan, herinneringen]
+    ai_regel: De illustraties in deze post zijn gemaakt met AI.
+    hook: Mijn vader vertelde vroeger vaak over ‘het jongetje’.
+    caption: |
+      Het jongetje beleefde de mooiste avonturen, op bijzondere plekken. Pas toen ik ouder werd, viel het kwartje: ík was het jongetje. Mijn vader stopte stukjes uit mijn eigen leven in zijn verhalen.
+
+      Ik kan die verhalen nergens meer teruglezen. Vanuit dat gemis heb ik Ons Verhaaltje bedacht. Jij vertelt wat je kind vandaag meemaakte, en je krijgt een verhaal terug waarin je kind de hoofdpersoon is. Jij leest het voor.
+
+      Had jij vroeger ook zo'n vast personage in de verhalen voor het slapengaan? Vertel het hieronder.
+    toelichting: |
+      - **Vastpinnen** na het plaatsen (vervangt de lanceringspost; zie strategie, ‘Vastgepinde posts’).
+      - De tekst komt uit je eigen woorden op `/over-ons` en de homepage. Op 4 december gekozen voor ‘vaak’, zoals op de over-ons-pagina. De homepage zegt nog ‘elke avond’.
+      - Op slide 2 staat je naam zoals op de over-ons-pagina: ‘Marc van Zetten, oprichter van Ons Verhaaltje’.
+      - Faceless: de vader is van achteren getekend, het jongetje is verzonnen.
+      - Slide 7 noemt alleen wat op de privacypagina staat: foto’s uploaden is niet verplicht en er zijn geen tracking- of advertentiecookies (`src/app/privacy/page.tsx`).
+    slides:
+      - soort: omslag
+        bovenschrift: Waarom Ons Verhaaltje bestaat
+        beeld: jongetje-vader
+        titel: Het *jongetje*
+        ondertitel: Een verhaal over vroeger, en over vanavond.
+        alt: Omslag. Een vader zit op een krukje naast het bed, van achteren getekend, en vertelt een verhaal aan een jongetje onder een lappendeken. Zacht lamplicht, buiten de maan. Titel ‘Het jongetje’.
+      - soort: citaat
+        tekst: Mijn vader vertelde vroeger vaak over *het jongetje*.
+        onder: Marc van Zetten, oprichter van Ons Verhaaltje
+        alt: Citaat. ‘Mijn vader vertelde vroeger vaak over het jongetje.’ Marc van Zetten, oprichter van Ons Verhaaltje.
+      - soort: tekst
+        kop: Het jongetje beleefde *de mooiste avonturen*.
+        tekst: Op bijzondere plekken. En ik luisterde ademloos, tot mijn ogen vanzelf dichtvielen.
+        beeld: jongetje-avontuur
+        beeld_hoogte: 360
+        alt: Het jongetje beleefde de mooiste avonturen. Daaronder een tekening van een jongetje in pyjama dat in een bootje onder de sterren naar een vuurtoren vaart, met een walvis ernaast.
+      - soort: citaat
+        tekst: Pas toen ik ouder werd, viel het kwartje. *Ík was het jongetje.*
+        alt: Citaat. ‘Pas toen ik ouder werd, viel het kwartje. Ík was het jongetje.’
+      - soort: tekst
+        kop: Mijn vader stopte stukjes uit *mijn eigen leven* in zijn verhalen.
+        tekst: Zo maakte hij er iets van dat alleen van mij was.
+        alt: Mijn vader stopte stukjes uit mijn eigen leven in zijn verhalen. Zo maakte hij er iets van dat alleen van mij was.
+      - soort: tekst
+        kop: Ik kan die verhalen nergens meer *teruglezen*.
+        tekst: Vanuit dat gemis heb ik Ons Verhaaltje bedacht.
+        alt: Ik kan die verhalen nergens meer teruglezen. Vanuit dat gemis heb ik Ons Verhaaltje bedacht.
+      - soort: lijst
+        bovenschrift: Zo werkt Ons Verhaaltje
+        kop: Het verhaal is voor *jullie samen*.
+        punten:
+          - Jij vertelt in één zin wat je kind vandaag meemaakte.
+          - AI schrijft er een verhaal van en maakt de tekeningen. Je kind is de hoofdpersoon.
+          - Jij leest het voor, op de rand van het bed.
+          - Foto’s uploaden hoeft niet. Geen tracking- of advertentiecookies.
+        alt: "Zo werkt Ons Verhaaltje. 1: Jij vertelt in één zin wat je kind vandaag meemaakte. 2: AI schrijft er een verhaal van en maakt de tekeningen; je kind is de hoofdpersoon. 3: Jij leest het voor, op de rand van het bed. 4: Foto’s uploaden hoeft niet, en er zijn geen tracking- of advertentiecookies."
+      - soort: slot
+        kop: Nu is jouw kind *de hoofdpersoon*.
+        tekst: Elke avond een nieuw verhaal, om samen te lezen.
+        knop: Begin met vijf gratis verhalen
+        url: onsverhaaltje.nl
+        klein: Illustraties gemaakt met AI
+        alt: Logo van Ons Verhaaltje met de tekst ‘Nu is jouw kind de hoofdpersoon’ en de knop ‘Begin met vijf gratis verhalen’.
+
+  # ── zo 20 dec · carrousel · pijler 1 ──────────────────────────
+  - slug: 2026-12-20-carrousel-sem-kerstster
+    soort: carrousel
+    datum: 2026-12-20
+    titel: Sem en de verdwenen ster
+    pijler: Een verhaal voor vanavond
+    doel: Opslaan en doorsturen. Een volledig kerstverhaal voor 2–4 jaar; vervolg op de Reel van dinsdag.
+    thema: papier
+    storylink: onsverhaaltje.nl/ig/sem
+    hashtags: [kerstverhaal, voorlezen, peuter, kerstvakantie]
+    hook: De kerstboom is bijna klaar. Alleen de ster is weg!
+    caption: |
+      Sem (3) versiert de kerstboom met opa. Rode ballen, gouden ballen, een glimmend vogeltje. Maar waar is de ster? Een kort kerstverhaal om voor te lezen, met drie keer ‘Geen ster!’ om samen te roepen.
+
+      Dinsdag liet de Reel zien hoe je zo'n kerstverhaal maakt. Hier is het hele verhaal van Sem.
+
+      Sem is verzonnen, dit is een voorbeeldverhaal. Bewaar hem voor de kerstvakantie, of stuur hem naar opa en oma.
+    toelichting: |
+      - De tekst is geschreven door Claude, in de stijl en lengte van de app, maar niet door de app zelf gemaakt. De app mikt voor 2–4 jaar, ‘kort’, op 200–300 woorden (`wordCountRange()` in `src/lib/ai/story-generator.ts`); dit verhaal telt er 218. Korte zinnen en een herhaling (‘Geen ster!’) die een peuter kan meeroepen.
+      - Wil je het helemaal echt: maak in de app een verhaal met dezelfde zin (‘Sem heeft vandaag met opa de kerstboom versierd.’, aanleiding Kerst) voor een testkind en vervang de tekst.
+    slides:
+      - soort: omslag
+        bovenschrift: Een voorbeeldverhaal · 2–4 jaar
+        beeld: sem-kerst-omslag
+        titel: Sem en de *verdwenen ster*
+        ondertitel: Een kerstverhaal voor vanavond. Lees je mee?
+        alt: Omslag. Een getekend jongetje met een rode bril houdt een gouden kerstster vast voor een versierde kerstboom. Titel ‘Sem en de verdwenen ster’.
+      - soort: pagina
+        beeld: sem-kerst-1
+        beeld_hoogte: 540
+        tekst: "Het is bijna Kerstmis. Sem en opa versieren de kerstboom. Sem hangt een rode bal in de boom. Opa hangt de lichtjes erin. Rode ballen, gouden ballen, een glimmend vogeltje. 'Nu nog de ster,' zegt opa. 'Die gaat helemaal bovenin.' Opa kijkt in de doos. Hij kijkt nog een keer. 'Hè? Waar is de ster?'"
+        label: Pagina 1 van 4
+        alt: Sem hangt een rode bal in de kerstboom, opa hangt er een gouden bal en de lichtjes in. Op de grond staat een doos met kerstballen en zit een glimmend vogeltje.
+      - soort: pagina
+        beeld: sem-kerst-2
+        beeld_hoogte: 540
+        tekst: "Sem zoekt mee. Hij kijkt onder de bank. Daar ligt een sok. Geen ster. Hij kijkt achter het gordijn. Daar ligt een blokje. Geen ster. Hij kijkt in zijn laars. Daar zit een kastanje. Geen ster! 'Waar ben je, ster?' roept Sem. Het blijft stil. Sem denkt heel hard na."
+        label: Pagina 2 van 4
+        alt: Sem kijkt op zijn knieën onder de bank, waar een sok ligt. Opa zit glimlachend in een stoel; de kerstboom heeft nog geen ster.
+      - soort: pagina
+        beeld: sem-kerst-3
+        beeld_hoogte: 540
+        tekst: "Dan ziet Sem iets glimmen. In zijn eigen speelgoedkist, tussen de autootjes. Daar! De ster! 'Opa, ik heb hem!' roept Sem. Opa lacht. 'Hoe komt die nou in jouw kist?' Sem giechelt. Opa tilt Sem op, hoog, nog hoger, helemaal tot bij de top. Voorzichtig zet Sem de ster bovenin de boom. Klik. Hij staat!"
+        label: Pagina 3 van 4
+        alt: Opa tilt Sem hoog op, zodat hij de gouden ster boven in de kerstboom kan zetten.
+      - soort: pagina
+        beeld: sem-kerst-4
+        beeld_hoogte: 540
+        tekst: "Opa doet het grote licht uit. Dan drukt hij op het knopje. Floep! Alle lichtjes gaan aan. De ballen glimmen. Het vogeltje glimt. En bovenin schittert de ster, het mooist van allemaal. Sem kruipt bij opa op schoot. Samen kijken ze naar de boom. Sem gaapt een grote gaap. 'Welterusten, ster,' fluistert hij. Zijn ogen gaan langzaam dicht."
+        label: Pagina 4 van 4
+        alt: De kerstboom glimt met de ster bovenin. Sem kruipt in zijn pyjama tegen opa aan in de grote leunstoel en gaapt met zijn ogen dicht.
+      - soort: slot
+        kop: Een kerstverhaal met *jouw* kind erin.
+        tekst: Vertel wat er vandaag gebeurde en kies Kerst. Wij maken er een verhaal van.
+        knop: Begin met vijf gratis verhalen
+        url: onsverhaaltje.nl
+        klein: Verhaal en illustraties gemaakt met AI
+        alt: Logo van Ons Verhaaltje met de tekst ‘Een kerstverhaal met jouw kind erin’ en de knop ‘Begin met vijf gratis verhalen’.

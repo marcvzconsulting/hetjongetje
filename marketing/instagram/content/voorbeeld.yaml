@@ -1,0 +1,172 @@
+# Voorbeeld-contentbestand: van elk formaat één, om de pipeline te testen en
+# als sjabloon voor een nieuwe week. Bouwen:
+#
+#   npm run build -- content/voorbeeld.yaml
+#
+# Opmaak in teksten: *cursief* (wordt goud in de nacht-stijl), **vet**,
+# een nieuwe regel = regelbreuk. Rechte aanhalingstekens worden vanzelf
+# typografische (‘zo’, ’s avonds).
+
+# Geldt voor elke post, tenzij een post het zelf anders zegt.
+standaard:
+  tijd: "20:30"
+  link: onsverhaaltje.nl/ig
+  cta: Begin met vijf gratis verhalen. De link staat in de bio.
+  hashtags: [voorlezen, bedtijdverhaal, slapengaan, peuter, kleuter]
+
+# Nieuwe illustraties die fal.ai maakt als ze nog niet bestaan. De scène is
+# Engels (zoals in de app). Personages en stijl staan in output/style.json.
+illustraties:
+  noor-winteravond:
+    personage: noor
+    scene: Noor sits on a cushioned window seat in her cosy bedroom on a winter evening, a soft knitted blanket around her shoulders, looking out at gently falling snow and a big round moon over snowy rooftops, a small lantern glowing warmly beside her
+
+posts:
+  # ── Reel ──────────────────────────────────────────────────────
+  - slug: voorbeeld-reel-willem
+    soort: reel
+    titel: Willem en de pannenkoek (Reel)
+    pijler: Een verhaal voor vanavond
+    doel: Bereik bij niet-volgers; de Reel-versie van de best bekeken post
+    thema: nacht
+    naam: Willem
+    hook: Oom gooit de pannenkoek heel hoog. Hij plakt aan het plafond!
+    caption: |
+      Zo begint het verhaal van Willem (4), een voorbeeldverhaal van Ons Verhaaltje. Je vertelt in één zin wat er vandaag gebeurde. Je krijgt een kort verhaal met tekeningen terug, om samen te lezen.
+
+      Willem is verzonnen. In jouw verhaal is jouw kind de hoofdpersoon.
+    geluid: Een rustig instrumentaal nummer of zacht slaapliedje uit de Instagram-bibliotheek, zonder zang.
+    alt: Getekende Reel. Een blond jongetje lacht in de keuken naar een pannenkoek die aan het plafond plakt. Daarna een deur in de muur, een kleine dino in het bos en de schermen waarin je het verhaal maakt.
+    reel:
+      hook: Oom gooit de pannenkoek *heel* hoog.
+      hook_seconden: 2.5
+      scenes:
+        - beeld: willem-pannenkoek-page-2.jpg
+          tekst: Hij plakt aan het plafond! Willem lacht heel hard.
+          seconden: 3.5
+          focus: 50% 30%
+        - beeld: willem-pannenkoek-page-3.jpg
+          tekst: "Plop! De pannenkoek valt. Hij tovert een deur in de muur."
+          seconden: 4
+          zoom: uit
+        - beeld: willem-pannenkoek-page-4.jpg
+          tekst: In het Betoverde Bos ziet Willem een kleine dino.
+          seconden: 3.5
+        - app: stap1
+          typ: Willem heeft pannenkoeken gebakken bij oom en tante.
+          tekst: Zo begint het. *Eén zin* over vandaag.
+          seconden: 5
+        - app: wachten
+          tekst: In het echt duurt dit één tot twee minuten.
+          seconden: 2.5
+      eind:
+        kop: Een verhaal over *jouw* kind, voor vanavond.
+        cta: Begin met vijf gratis verhalen
+        link: Link in bio
+        klein: Verhaal en illustraties gemaakt met AI
+        seconden: 4
+    cover:
+      bovenschrift: Een verhaal voor vanavond
+      beeld: willem-pannenkoek-page-2.jpg
+      titel: Willem en de pannenkoek *die verdween*
+
+  # ── Carrousel ─────────────────────────────────────────────────
+  - slug: voorbeeld-carrousel-willem
+    soort: carrousel
+    titel: Willem en de pannenkoek (carrousel)
+    pijler: Een verhaal voor vanavond
+    doel: Opslaan en doorsturen; laat een heel verhaal zien
+    thema: papier
+    hook: Een heel verhaal voor Willem (4). Lees je mee?
+    caption: |
+      Willem logeert bij oom en tante, en dan gaat er iets mis met de pannenkoek. Swipe door het hele verhaal, of lees het vanavond voor.
+
+      Dit is een voorbeeldverhaal. Bij Ons Verhaaltje vertel je wat er vandaag gebeurde, en wordt je kind de hoofdpersoon.
+    slides:
+      - soort: omslag
+        bovenschrift: Een voorbeeldverhaal · 2–4 jaar
+        beeld: willem-pannenkoek-page-1.jpg
+        titel: Willem en de pannenkoek *die verdween*
+        ondertitel: Een heel verhaal, voor Willem (4). Lees je mee?
+        alt: Omslag. Een blond jongetje en zijn oom in de keuken met een koekenpan.
+      - soort: pagina
+        beeld: willem-pannenkoek-page-1.jpg
+        tekst: Willem logeert bij oom en tante. Ze gaan pannenkoeken bakken. Willem mag zelf omgooien. 'Hoepla!' roept Willem.
+        label: Pagina 1 van 4
+        alt: Willem en zijn oom bakken pannenkoeken.
+      - soort: pagina
+        beeld: willem-pannenkoek-page-2.jpg
+        tekst: Oom gooit de pannenkoek heel hoog. Hij plakt aan het plafond! Willem lacht heel hard. 'Kom naar beneden, pannenkoek!' roept hij.
+        label: Pagina 2 van 4
+        alt: De pannenkoek plakt aan het plafond, Willem en oom lachen.
+      - soort: pagina
+        beeld: willem-pannenkoek-page-3.jpg
+        tekst: Plop! De pannenkoek valt naar beneden. Hij tovert een deur in de muur. Willem loopt door de deur. Hij staat in het Betoverde Bos!
+        label: Pagina 3 van 4
+        alt: Willem stapt door een deur in de muur een bos in.
+      - soort: pagina
+        beeld: willem-pannenkoek-page-4.jpg
+        tekst: In het bos ziet Willem een kleine dino. De dino graaft net als een graafmachine! Willem klapt in zijn handjes. Wat een leuke dag!
+        label: Pagina 4 van 4
+        alt: Willem kijkt naar een kleine dino die een kuil graaft.
+      - soort: slot
+        kop: Een verhaal over *jouw* kind, voor vanavond.
+        tekst: Vertel wat er vandaag gebeurde. Wij maken er een verhaal van.
+        knop: Begin met vijf gratis verhalen
+        url: onsverhaaltje.nl
+        klein: Verhaal en illustraties gemaakt met AI
+        alt: Logo van Ons Verhaaltje met de tekst ‘Begin met vijf gratis verhalen’.
+
+  # ── Losse post ────────────────────────────────────────────────
+  - slug: voorbeeld-post-noor
+    soort: post
+    titel: Noor bij het raam
+    pijler: Het avondritueel
+    doel: Sfeer en herkenning; test van een nieuwe fal.ai-illustratie
+    thema: nacht
+    hook: Buiten sneeuwt het. Binnen is het tijd voor één verhaal.
+    caption: |
+      Noor kijkt nog even naar de maan. Daarna gaat het licht uit en begint het verhaal.
+
+      Welk moment van de avond is bij jullie het fijnst?
+    alt: Getekend meisje met krullen zit met een deken bij het raam en kijkt naar de sneeuw en de volle maan.
+    slides:
+      - soort: afbeelding
+        beeld: noor-winteravond
+        kop: Nog één verhaal, *dan slapen*.
+
+  # ── Story ─────────────────────────────────────────────────────
+  - slug: voorbeeld-story-vraag
+    soort: story
+    titel: Story met vraagsticker
+    doel: Reacties en gesprek met volgers
+    thema: papier
+    slides:
+      - soort: story
+        bovenschrift: Even vragen
+        kop: Wat gebeurde er *vandaag* bij jullie?
+        tekst: Eén zin is genoeg.
+        beeld: noor-winteravond
+        sticker: Vraagsticker
+        sticker_soort: vraag
+      - soort: story
+        thema: nacht
+        bovenschrift: Van één zin naar een verhaal
+        kop: Probeer het vanavond, *met vijf gratis verhalen*.
+        sticker: Linksticker
+        sticker_soort: link naar onsverhaaltje.nl/ig
+
+  # ── Highlight-covers ──────────────────────────────────────────
+  - slug: highlight-covers
+    soort: highlight
+    titel: Highlight-covers
+    thema: papier
+    slides:
+      - soort: highlight
+        icoon: boek
+      - soort: highlight
+        icoon: pen
+      - soort: highlight
+        icoon: vraag
+      - soort: highlight
+        icoon: ster

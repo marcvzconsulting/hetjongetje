@@ -1,0 +1,23 @@
+{
+  "_uitleg": "Startwaarden voor de illustratiestijl. Bij de eerste build worden ze naar output/style.json gekopieerd; daarna is output/style.json leidend en komt daar elke gegenereerde illustratie bij (prompt, seed, model). Pas de stijl liever niet meer aan als er al beelden zijn: dan passen oude en nieuwe niet meer bij elkaar.",
+  "models": {
+    "reference": "fal-ai/flux-2-pro/edit",
+    "text": "fal-ai/flux-pro/v1.1"
+  },
+  "image_size": "landscape_4_3",
+  "safety_tolerance": "2",
+  "style": "STYLE: soft watercolor illustration, children's picture book | warm pastel palette, gentle brushstrokes, delicate ink outlines, visible paper texture | cozy tender atmosphere, consistent character design across all images | no text, no letters, no watermark, no words",
+  "reference_instruction": "Create a brand-new illustration. The child in image 1 is the main character: keep exactly the same face, hair, skin tone, eyes and the same clothes as in image 1. If the child is in bed or asleep, draw pyjamas instead of those clothes. Do not add anything to the child that is not visible in image 1. Do NOT copy the background, pose or composition of image 1. Scene:",
+  "characters": {
+    "willem": {
+      "description": "MAIN CHARACTER (must appear identical in every image): Willem, a 4-year-old boy with tousled blond hair, big blue eyes, rosy cheeks and light freckles, wearing a white t-shirt and brown shorts",
+      "reference": "willem-pannenkoek-page-1.jpg",
+      "seed": 41104
+    },
+    "noor": {
+      "description": "MAIN CHARACTER (must appear identical in every image): Noor, a 5-year-old girl with brown skin, big dark eyes and a voluminous cloud of curly black hair, wearing a peach dress with puff sleeves, white socks and white shoes",
+      "reference": "noor-magische-tuin-page-1.jpg",
+      "seed": 52207
+    }
+  }
+}
