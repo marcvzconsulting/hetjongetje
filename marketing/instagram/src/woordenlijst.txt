@@ -1,0 +1,43 @@
+# Woorden die de spellingcontrole moet overslaan: namen, merknamen en
+# samenstellingen die het woordenboek niet kent maar wel goed zijn.
+# Eén woord per regel. Hoofdletters maken niet uit.
+
+# Merk en site
+onsverhaaltje
+verhaaltje
+verhaaltjes
+
+# Personages
+Willem
+Noor
+Marie
+roetveegpiet
+roetveegpieten
+
+# Samenstellingen die we vaak gebruiken
+voorleesmoment
+voorleesmomenten
+voorleesverhaal
+voorleesverhalen
+avondritueel
+avondverhaal
+avondverhalen
+bedtijdverhaal
+bedtijdverhalen
+slaapverhaal
+slaapverhaaltje
+voorbeeldverhaal
+kerstverhaal
+oudjaarsverhaal
+knuffelbeer
+graafmachine
+dino
+swipe
+hoofdpersoon
+hoofdpersonen
+morgenavond
+chocolademelk
+slide
+slides
+voorbeeldkind
+speelgoedkist

@@ -1,0 +1,236 @@
+# Week 1 (7–13 december 2026): na de Sint, terug naar het gewone ritueel.
+# Schema en pijlers: output/strategie.md, hoofdstuk 4.
+#
+#   npm run build -- content/week-2026-12-07.yaml
+
+standaard:
+  tijd: "20:30"
+  link: onsverhaaltje.nl/ig
+  cta: Begin met vijf gratis verhalen. De link staat in de bio.
+  hashtags: [voorlezen, bedtijdverhaal, slapengaan, peuter, kleuter]
+
+illustraties:
+  # ── Willem en de pannenkoek (Reel, 8 dec) ─────────────────────
+  willem-pk-plafond:
+    personage: willem
+    scene: In a cosy kitchen in the evening, a pancake is stuck flat against the ceiling right above the stove. Willem stands on a small wooden step stool, looking up at it and laughing with his head tilted back. His uncle, a friendly man with a short brown beard and a striped apron, holds an empty frying pan and laughs too. His aunt, a woman with curly red hair in a bun and a green sweater, claps her hands. Warm lamp light
+  willem-pk-deur:
+    personage: willem
+    seed: 730114
+    scene: In a cosy kitchen, a small round wooden door with a golden handle has magically appeared in the kitchen wall, glowing softly at the edges with little sparkles; a pancake lies on the floor in front of it. Willem stares at the door in amazement with his mouth open. Only two grown-ups are in the picture, a little behind him, both looking surprised - his uncle, a friendly man with a short brown beard and a striped blue apron, and his aunt, a woman with curly red hair in a bun and a green sweater. No other people
+  willem-pk-bos:
+    personage: willem
+    scene: Willem steps through a small round wooden door from a kitchen into an enchanted forest with tall friendly trees, glowing mushrooms, fireflies and soft golden light falling through the leaves, a winding path ahead. He looks around with wonder. Behind him the open door shows a glimpse of the warm kitchen
+  willem-pk-dino:
+    personage: willem
+    scene: In a sunny clearing of an enchanted forest, a small friendly green dinosaur with big round eyes digs a hole with its front paws, earth flying up behind it like a little excavator. Willem kneels nearby, clapping his hands and laughing. Flowers and mushrooms around them, soft golden light
+
+  # ── Zes vragen (carrousel, 10 dec) ────────────────────────────
+  willem-avondvraag:
+    personage: willem
+    kleding: light blue pyjamas with little yellow stars
+    scene: Bedtime in a cosy child's bedroom lit only by moonlight from the window and a small night light. Willem lies in bed under a thick duvet and looks up thoughtfully, as if he is answering a question. A grown-up sits on the edge of the bed, seen from behind, so only the back, a shoulder and one arm are visible, leaning towards him. A teddy bear next to his pillow, stars visible through the window
+
+  # ── Noor en de kleinste sneeuwvlok (carrousel, 13 dec) ────────
+  noor-sneeuw-1:
+    personage: noor
+    kleding: a warm red winter coat, a knitted cream-coloured hat, red mittens and dark winter boots
+    scene: Early winter evening in a snowy front garden. Noor stands in the falling snow and holds out one red-mittened hand. On the mitten lies one tiny snowflake that sparkles like a little star. She looks at it with big, amazed eyes. Her father, a man in a dark winter coat, stands a few steps behind her, seen from the back. Warm yellow light from the windows of the house, soft snowflakes everywhere
+  noor-sneeuw-2:
+    personage: noor
+    kleding: a warm red winter coat, a knitted cream-coloured hat, red mittens and dark winter boots
+    seed: 418822
+    scene: Noor walks carefully up a snowy hill in a quiet park in the early evening, holding her red-mittened hand very still in front of her with a tiny glowing snowflake on it. The whole sky is overcast with thick heavy grey clouds - no sun and no moon visible. Her footprints in the snow behind her. Her father, a tall grown-up man in a dark winter coat, walks a few steps behind her on the same path, smiling
+  noor-sneeuw-3:
+    personage: noor
+    kleding: a warm red winter coat, a knitted cream-coloured hat, red mittens and dark winter boots
+    scene: Night on top of a snowy hill in a park. The thick clouds part to reveal a big round silver full moon. Noor looks up, laughing, while a tiny glittering snowflake dances in a little circle around her head, leaving a trail of sparkles. Snowy trees and the small warm lights of the town far below
+  noor-sneeuw-4:
+    personage: noor
+    kleding: soft peach-coloured pyjamas
+    scene: Noor lies in her cosy bed under a thick duvet pulled up to her chin, eyes almost closed, sleepy and smiling. Through the window snow falls softly and a silver full moon shines above snowy rooftops. One tiny sparkling snowflake glitters on the outside of the window pane. An empty mug on the bedside table, warm soft lamp light
+
+posts:
+  # ── di 8 dec · Reel · pijler 1 ────────────────────────────────
+  - slug: 2026-12-08-reel-willem-pannenkoek
+    soort: reel
+    datum: 2026-12-08
+    titel: Willem en de pannenkoek (Reel)
+    pijler: Een verhaal voor vanavond
+    doel: Kijkduur en bereik bij niet-volgers. Het verhaal van de best bekeken post (1 nov) opnieuw, nu als Reel met nieuwe illustraties.
+    thema: nacht
+    naam: Willem
+    storylink: onsverhaaltje.nl/ig/willem
+    hashtags: [voorlezen, bedtijdverhaal, voorleesverhaal, peuter, kleuter]
+    hook: Oom gooit de pannenkoek heel hoog. Hij plakt aan het plafond!
+    caption: |
+      Willem (4) logeert bij oom en tante. Ze bakken pannenkoeken, en dan gaat er iets heel geks gebeuren. Kijk tot het eind: er gaat een deur open.
+
+      Willem is verzonnen, dit is een voorbeeldverhaal. Bij Ons Verhaaltje vertel jij in één zin wat je kind vandaag meemaakte. Je krijgt een verhaal met tekeningen terug, om vanavond samen te lezen.
+
+      Bewaar hem voor vanavond, of stuur hem naar wie er vanavond voorleest.
+    geluid: Een rustig instrumentaal nummer zonder zang uit de Instagram-bibliotheek, bijvoorbeeld iets met piano of een speeldoos. Zet het zacht, zodat de tekst in beeld de hoofdrol houdt.
+    alt: Getekende video van een voorleesverhaal. Een blond jongetje lacht in een keuken naar een pannenkoek die aan het plafond plakt, terwijl zijn oom en tante meelachen. Daarna verschijnt een ronde deur in de muur, stapt hij een betoverd bos in en kijkt hij naar een kleine groene dino die een kuil graaft. Aan het eind het logo van Ons Verhaaltje met de tekst ‘Begin met vijf gratis verhalen’.
+    toelichting: |
+      - Zelfde verhaal als de carrousel van 1 november, de best bekeken post tot nu toe (728 weergaven, `input/insights.md`). De tekst komt uit dat voorbeeldverhaal; de vier illustraties zijn nieuw gemaakt.
+      - Volgorde: de hook staat vanaf het eerste frame in beeld, op de illustratie die erbij hoort. Daarna elke pagina één zin, en de eindkaart.
+    reel:
+      hook: Oom gooit de pannenkoek *heel* hoog.
+      hook_seconden: 2.5
+      scenes:
+        - beeld: willem-pk-plafond
+          tekst: Hij plakt aan het plafond! Willem lacht heel hard.
+          seconden: 4
+          focus: 50% 0%
+        - beeld: willem-pk-deur
+          tekst: "Plop! De pannenkoek valt. Hij tovert een deur in de muur."
+          seconden: 4
+          zoom: uit
+        - beeld: willem-pk-bos
+          tekst: Willem loopt door de deur. Hij staat in het Betoverde Bos!
+          seconden: 4
+        - beeld: willem-pk-dino
+          tekst: Daar graaft een kleine dino, net als een graafmachine.
+          seconden: 4.5
+      eind:
+        kop: Een verhaal over *jouw* kind, voor vanavond.
+        tekst: Jij vertelt wat er vandaag gebeurde. Wij maken er een verhaal van.
+        cta: Begin met vijf gratis verhalen
+        link: Link in bio
+        klein: Verhaal en illustraties gemaakt met AI
+        seconden: 4.5
+    cover:
+      bovenschrift: Een verhaal voor vanavond
+      beeld: willem-pk-plafond
+      titel: Willem en de pannenkoek *die verdween*
+
+  # ── do 10 dec · carrousel · pijler 2 ──────────────────────────
+  - slug: 2026-12-10-carrousel-zes-vragen
+    soort: carrousel
+    datum: 2026-12-10
+    titel: Zes vragen voor als het licht uit is
+    pijler: Het avondritueel
+    doel: Opslaan. Praktisch en los van het product; het haakje naar Ons Verhaaltje staat alleen op de laatste slide.
+    thema: nacht
+    storylink: onsverhaaltje.nl/ig/vragen
+    hashtags: [slapengaan, bedtijd, avondritueel, peuter, kleuter]
+    ai_regel: De illustratie op de eerste slide is gemaakt met AI, net als de verhalen van Ons Verhaaltje.
+    hook: "Niet: hoe was het op school? Maar: wat was het grappigste van vandaag?"
+    caption: |
+      Zes vragen voor dat moment als het licht al uit is en je nog even op de rand van het bed zit. Kies er één per avond, of laat je kind er een uitkiezen.
+
+      Bewaar deze post, dan heb je hem morgenavond bij de hand. Welke vraag stellen jullie al? Zet hem in de reacties.
+
+      En komt er een mooi antwoord? Van één zin over vandaag maakt Ons Verhaaltje een verhaal waarin je kind de hoofdpersoon is.
+    toelichting: |
+      - De tips bij de vragen zijn bewust geen beweringen over slaap of ontwikkeling: daar is in deze post geen bron voor. Het zijn uitnodigingen.
+      - De AI-regel is aangepast: in deze post zit geen verhaal, alleen een AI-illustratie.
+    slides:
+      - soort: omslag
+        bovenschrift: Voor het slapengaan
+        beeld: willem-avondvraag
+        beeld_focus: 50% 40%
+        titel: "Zes vragen voor\n*als het licht uit is*"
+        ondertitel: Niet ‘hoe was het op school?’
+        alt: Getekend jongetje in pyjama ligt in bed in een kamer vol maanlicht en kijkt nadenkend omhoog. Op de rand van het bed zit een volwassene, van achteren getekend. Titel ‘Zes vragen voor als het licht uit is’.
+      - soort: tekst
+        nummer: "1"
+        kop: Wat was het *grappigste* van vandaag?
+        tekst: Begin met iets lichts. Lach mee, ook als je de grap niet helemaal snapt.
+        alt: "Vraag 1: Wat was het grappigste van vandaag? Begin met iets lichts. Lach mee, ook als je de grap niet helemaal snapt."
+      - soort: tekst
+        nummer: "2"
+        kop: Wie heb jij vandaag *geholpen*?
+        tekst: En wie hielp jou? Kleine dingen tellen ook, zoals een deur openhouden of een schepje delen.
+        alt: "Vraag 2: Wie heb jij vandaag geholpen? En wie hielp jou? Kleine dingen tellen ook, zoals een deur openhouden of een schepje delen."
+      - soort: tekst
+        nummer: "3"
+        kop: Als vandaag een dier was, *welk dier dan?*
+        tekst: Een luiaard-dag of een kangoeroe-dag? Vraag ook waarom.
+        alt: "Vraag 3: Als vandaag een dier was, welk dier dan? Een luiaard-dag of een kangoeroe-dag? Vraag ook waarom."
+      - soort: tekst
+        nummer: "4"
+        kop: Wat vond je vandaag *lastig*?
+        tekst: Je hoeft het niet op te lossen. Luisteren mag genoeg zijn.
+        alt: "Vraag 4: Wat vond je vandaag lastig? Je hoeft het niet op te lossen. Luisteren mag genoeg zijn."
+      - soort: tekst
+        nummer: "5"
+        kop: Wat wil je morgen *nog een keer* doen?
+        tekst: Zo eindig je de dag met iets om naar uit te kijken.
+        alt: "Vraag 5: Wat wil je morgen nog een keer doen? Zo eindig je de dag met iets om naar uit te kijken."
+      - soort: tekst
+        nummer: "6"
+        kop: Waar wil je *vannacht* over dromen?
+        tekst: Vertel zelf ook waar jij over wilt dromen. En dan echt licht uit.
+        alt: "Vraag 6: Waar wil je vannacht over dromen? Vertel zelf ook waar jij over wilt dromen. En dan echt licht uit."
+      - soort: slot
+        kop: Van het antwoord maken wij *een verhaal*.
+        tekst: Eén zin over vandaag, en je kind is de hoofdpersoon.
+        knop: Begin met vijf gratis verhalen
+        url: onsverhaaltje.nl
+        klein: Verhalen en illustraties gemaakt met AI
+        alt: Logo van Ons Verhaaltje met de tekst ‘Van het antwoord maken wij een verhaal’ en de knop ‘Begin met vijf gratis verhalen’.
+
+  # ── zo 13 dec · carrousel · pijler 1 ──────────────────────────
+  - slug: 2026-12-13-carrousel-noor-sneeuwvlok
+    soort: carrousel
+    datum: 2026-12-13
+    titel: Noor en de kleinste sneeuwvlok
+    pijler: Een verhaal voor vanavond
+    doel: Opslaan en doorsturen. Een nieuw, volledig winterverhaal voor 5–7 jaar om voor te lezen.
+    thema: papier
+    storylink: onsverhaaltje.nl/ig/noor
+    hashtags: [voorlezen, bedtijdverhaal, winterverhaal, kleuter]
+    hook: Op Noors want landt een sneeuwvlok die niet smelt. Lees je mee?
+    caption: |
+      Noor (5) vangt de kleinste sneeuwvlok van de winter, en die wil maar één ding: de maan zien. Een heel verhaal in vier pagina's, om vanavond voor te lezen. Swipe door, of lees het straks samen in bed.
+
+      Noor is verzonnen, dit is een voorbeeldverhaal. Bij Ons Verhaaltje maak je zo'n verhaal over je eigen kind, met de naam van je kind en wat er vandaag gebeurde.
+
+      Bewaar hem voor vanavond, of stuur hem door naar wie er vanavond voorleest.
+    toelichting: |
+      - De tekst is geschreven door Claude, in de stijl en lengte van de app, maar niet door de app zelf gemaakt. Lengte: de app mikt voor 5–7 jaar, ‘kort’, op 300–450 woorden (`wordCountRange()` in `src/lib/ai/story-generator.ts`); dit verhaal telt er 301.
+      - De illustraties zijn gemaakt via dezelfde fal.ai-route als de app (FLUX.2 Pro edit, met het referentiebeeld van Noor), met een winterjas in plaats van haar jurk en op de laatste pagina een pyjama.
+      - De omslag gebruikt de illustratie van pagina 3 (de maan), het meest sprekende beeld.
+      - In `noor-sneeuw-3` staat linksonder een krabbel die op een handtekening lijkt. De uitsnede (`beeld_focus`) op de omslag en pagina 3 laat die weg. Gebruik je dit beeld elders, let daar dan op.
+    slides:
+      - soort: omslag
+        bovenschrift: Een voorbeeldverhaal · 5–7 jaar
+        beeld: noor-sneeuw-3
+        beeld_hoogte: 560
+        beeld_focus: 50% 15%
+        titel: Noor en de *kleinste sneeuwvlok*
+        ondertitel: Een verhaal voor vanavond. Lees je mee?
+        alt: Omslag. Een getekend meisje met krullen en een rode jas staat op een besneeuwde heuvel en lacht naar de volle maan, terwijl een glinsterende sneeuwvlok om haar heen danst. Titel ‘Noor en de kleinste sneeuwvlok’.
+      - soort: pagina
+        beeld: noor-sneeuw-1
+        beeld_hoogte: 470
+        tekst: "Het sneeuwt! Noor drukt haar neus tegen het raam. Overal dwarrelen witte vlokjes. Ze trekt snel haar jas, haar muts en haar rode wanten aan. Samen met papa rent ze naar buiten. Noor steekt haar hand uit. Op haar want landt één heel kleine sneeuwvlok, met zes piepkleine puntjes. Hij smelt niet. Hij glinstert als een sterretje. Dan hoort Noor een zacht stemmetje. 'Hallo,' fluistert de sneeuwvlok. 'Wil jij mij helpen?'"
+        label: Pagina 1 van 4
+        alt: Noor staat in de sneeuw in de tuin en kijkt verbaasd naar een glinsterende sneeuwvlok op haar rode want. Haar vader staat achter haar.
+      - soort: pagina
+        beeld: noor-sneeuw-2
+        beeld_hoogte: 470
+        tekst: "'Alle andere vlokjes liggen al op de grond,' zegt de sneeuwvlok. 'Maar ik heb de maan nog nooit gezien. Dat wil ik zo graag, voordat ik ga liggen.' Noor kijkt omhoog. De wolken zijn dik en grijs. 'Ik weet een plek,' zegt Noor. 'Boven op de heuvel in het park.' Voorzichtig houdt ze haar want stil. Stap voor stap loopt ze de heuvel op. De sneeuw knerpt onder haar laarzen. Papa loopt lachend met haar mee."
+        label: Pagina 2 van 4
+        alt: Noor loopt voorzichtig een besneeuwde heuvel op met de sneeuwvlok op haar uitgestoken want. Onder een grijze wolkenlucht staat haar vader een stukje verderop en kijkt lachend naar haar.
+      - soort: pagina
+        beeld: noor-sneeuw-3
+        beeld_hoogte: 470
+        beeld_focus: 50% 20%
+        tekst: "Boven op de heuvel is het stil. 'Mogen we de maan even zien?' fluistert Noor tegen de wolken. Langzaam schuiven ze opzij. Daar is de maan, groot en rond en zilver. De sneeuwvlok schittert zo fel dat Noor ervan moet lachen. 'Dank je wel, Noor,' zegt hij zacht. Dan danst hij van haar want af, een rondje om haar hoofd. Heel licht landt hij op het puntje van haar neus. Het voelt als een kusje."
+        label: Pagina 3 van 4
+        alt: Boven op de heuvel schuiven de wolken opzij voor de volle maan. Noor lacht en de sneeuwvlok danst glinsterend om haar hoofd.
+      - soort: pagina
+        beeld: noor-sneeuw-4
+        beeld_hoogte: 470
+        tekst: "Thuis drinkt Noor warme chocolademelk. Haar wangen gloeien nog van de kou. In bed kijkt ze nog één keer naar buiten. Het sneeuwt nog steeds, en hoog boven het park staat de maan. Op het raam glinstert één heel klein vlokje. Noor zwaait. 'Welterusten, kleine sneeuwvlok,' fluistert ze. Ze trekt het dekbed tot aan haar kin. Haar ogen worden zwaar. En terwijl buiten de sneeuw zachtjes valt, droomt Noor van een zilveren maan en een kusje op haar neus."
+        label: Pagina 4 van 4
+        alt: Noor ligt in pyjama in bed onder een dik dekbed, bijna in slaap. Buiten sneeuwt het en schijnt de maan; op het raam glinstert een sneeuwvlok.
+      - soort: slot
+        kop: Een verhaal over *jouw* kind, voor vanavond.
+        tekst: Vertel wat er vandaag gebeurde. Wij maken er een verhaal van.
+        knop: Begin met vijf gratis verhalen
+        url: onsverhaaltje.nl
+        klein: Verhaal en illustraties gemaakt met AI
+        alt: Logo van Ons Verhaaltje met de tekst ‘Een verhaal over jouw kind, voor vanavond’ en de knop ‘Begin met vijf gratis verhalen’.

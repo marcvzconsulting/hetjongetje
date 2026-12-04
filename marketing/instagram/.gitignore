@@ -1,0 +1,7 @@
+# Gegenereerde beelden, video's en tussenbestanden horen niet in git.
+output/
+node_modules/
+.remotion/
+*.log
+# Nooit sleutels in deze map: de fal.ai-sleutel wordt gelezen uit de .env van de app.
+.env*
