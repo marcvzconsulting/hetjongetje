@@ -1264,7 +1264,7 @@ function FounderNote() {
             fontStyle: "italic",
           }}
         >
-          &ldquo;Mijn vader vertelde vroeger elke avond over het jongetje.
+          &ldquo;Mijn vader vertelde vroeger vaak over het jongetje.
           Pas jaren later viel het kwartje:{" "}
           <span style={{ fontStyle: "normal", color: V2.goldDeep }}>
             ík was het jongetje.
